@@ -1,0 +1,8 @@
+Wave Matrix - Copyright (C) 2026 Daft Grunge
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License version 3 (AGPL-3.0), as required by the JUCE framework's
+open-source licence. Full text: https://www.gnu.org/licenses/agpl-3.0.html
+
+Fonts: Barlow Condensed (SIL Open Font License 1.1).
+Wave Matrix is an original design; it is not affiliated with or endorsed by any manufacturer.

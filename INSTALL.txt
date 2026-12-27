@@ -1,0 +1,21 @@
+WAVE MATRIX - analog flange / chorus (by Daft Grunge)
+=====================================================
+Model of an early-80s bucket-brigade (BBD) flanger / chorus circuit.
+
+Installation (FL Studio, Windows)
+1. Copy the folder "Wave Matrix.vst3" into  C:\Program Files\Common Files\VST3
+2. FL Studio: Options > Manage plugins > "Find installed plugins".
+
+Controls (same behaviour as the hardware)
+- RATE: sweep speed (no effect in FILTER MATRIX and DOUBLE TRACK).
+- WIDTH: how far the sweep goes.
+- TUNE: delay time / comb position. Reversed like the original: fully clockwise = shortest delay.
+- FEEDBACK: intensity; in CHORUS / DOUBLE TRACK the number of repeats. Fully up it can squeal or roar
+  (normal - back it off).
+- MODE: FILTER MATRIX (manual comb, "chime"), FLANGE, CHORUS, DOUBLE TRACK (slapback, 18 - 110 ms).
+  Click = next, drag / mouse wheel, right-click = list.
+- BLEND switch: up = dry + effect, down = effect only (pure vibrato in CHORUS).
+- Footswitch: on / off. Bottom strip: input, noise gate, output.
+Approximations: delay ranges per mode and the BLEND behaviour are estimates (no published values).
+
+Original design; not affiliated with or endorsed by any manufacturer.
