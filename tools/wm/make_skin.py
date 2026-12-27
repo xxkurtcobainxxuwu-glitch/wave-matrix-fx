@@ -1,12 +1,11 @@
-# Wave Matrix skin: validated Gemini design v3 -> Assets/wm_bg.jpg (2x) + Source/UI/LayoutWM.h
+# Wave Matrix skin: validated Gemini design v4 (unicorn faceplate) -> Assets/wm_bg.jpg (2x) + Source/UI/LayoutWM.h
 import os, numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-src = cv2.imread(os.path.join(ROOT, 'design', 'Wave Matrix visuel v3.png'))
+src = cv2.imread(os.path.join(ROOT, 'design', 'Wave Matrix visuel v4.png'))
 H0, W0 = src.shape[:2]
 img = src.copy()
 yy, xx = np.mgrid[0:H0, 0:W0].astype(np.float32)
 mask = np.zeros((H0, W0), np.uint8)
-mask[8:48, 568:706] = 255                                   # capture overlay ("Modifier" / menu) top right
 mx, my, mr = 297.0, 205.0, 27.0                             # MODE knob: removed, redrawn live (it turns)
 mask[np.hypot(xx - mx, yy - (my - 1)) < 30.5] = 255
 px, py, bx, by = 410.0, 247.0, 409.5, 227.5                 # BLEND lever (drawn live in both positions)
@@ -16,6 +15,15 @@ mask[(dist < 4.0) & (yy < 244)] = 255
 mask[np.hypot(xx - bx, yy - by) < 5.5] = 255
 mask = cv2.dilate(mask, np.ones((3, 3), np.uint8))
 img = cv2.inpaint(img, mask, 5, cv2.INPAINT_TELEA)
+# top-right corner: capture overlay ("Modifier" / menu) + rounded corner -> replaced by floor texture from the
+# top-left of the picture (mirrored), colour-matched to the floor just below and feathered into it
+patch = cv2.flip(img[0:60, 15:164], 1).astype(np.float32)
+ref = img[60:74, 560:709].astype(np.float32).reshape(-1, 3).mean(0)
+src_ref = img[0:14, 15:164].astype(np.float32).reshape(-1, 3).mean(0)
+patch = patch * (ref / np.maximum(src_ref, 1.0))
+fy, fx = np.mgrid[0:60, 0:149].astype(np.float32)
+wgt = np.clip(np.minimum((59 - fy) / 12.0, fx / 14.0), 0, 1)[..., None]
+img[0:60, 560:709] = np.clip(patch * wgt + img[0:60, 560:709].astype(np.float32) * (1 - wgt), 0, 255).astype(np.uint8)
 lx, ly, lr = 455.0, 260.0, 7.5                              # LED lens off (glow drawn live)
 f = img.astype(np.float32)
 a = np.clip((lr - np.hypot(xx - lx, yy - ly)) / 1.2, 0, 1)[..., None]
