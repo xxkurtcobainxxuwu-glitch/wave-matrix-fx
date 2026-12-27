@@ -1,0 +1,33 @@
+name: Build Wave Matrix
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    name: Windows VST3
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure (CMake + JUCE)
+        run: cmake -B build -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build VST3 + Standalone
+        run: cmake --build build --config Release --parallel --target WaveMatrix_VST3 WaveMatrix_Standalone
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item -Recurse "build/WaveMatrix_artefacts/Release/VST3/Wave Matrix.vst3" out/
+          Copy-Item "build/WaveMatrix_artefacts/Release/Standalone/Wave Matrix.exe" out/
+          Copy-Item "INSTALL.txt" out/
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: WaveMatrix-Windows
+          path: out
+          retention-days: 90
